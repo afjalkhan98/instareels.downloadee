@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bobby Reels Download – Instagram Reels Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Download Instagram Reels in HD for free. No login required. Fast & secure.">
+
+<style>
+:root{
+  --yellow:#FFC700;
+  --bg:#ffffff;
+  --text:#222;
+  --card:#f9f9f9;
+}
+.dark{
+  --bg:#121212;
+  --text:#eee;
+  --card:#1e1e1e;
+}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+header{
+  background:var(--yellow);
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+header span{font-size:13px;font-weight:normal;display:block}
+.toggle{
+  position:absolute;right:15px;top:15px;
+  background:#000;color:#fff;
+  border:none;padding:5px 10px;border-radius:6px;
+  cursor:pointer;font-size:12px;
+}
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:30px 15px;
+}
+h1{text-align:center;font-size:26px}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  margin-top:25px;
+}
+.input-box{
+  display:flex;
+  margin-top:15px;
+}
+input{
+  flex:1;
+  padding:14px;
+  border:2px solid var(--yellow);
+  border-radius:10px 0 0 10px;
+  font-size:15px;
+}
+button{
+  padding:14px 20px;
+  border:none;
+  background:var(--yellow);
+  font-weight:bold;
+  border-radius:0 10px 10px 0;
+  cursor:pointer;
+}
+.progress{
+  width:100%;
+  background:#ddd;
+  border-radius:6px;
+  overflow:hidden;
+  height:8px;
+  margin-top:15px;
+  display:none;
+}
+.bar{
+  width:0%;
+  height:100%;
+  background:var(--yellow);
+}
+.msg{text-align:center;margin-top:10px}
+.result{
+  display:none;
+  margin-top:20px;
+}
+.download{
+  display:block;
+  background:var(--yellow);
+  padding:14px;
+  text-align:center;
+  border-radius:10px;
+  text-decoration:none;
+  color:#000;
+  font-weight:bold;
+}
+.steps, .features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+.steps div, .features div{
+  background:var(--card);
+  padding:10px;
+  border-radius:8px;
+  font-size:14px;
+}
+footer{
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  font-size:13px;
+  background:#f1f1f1;
+}
+footer a{color:#000;text-decoration:none;margin:0 5px}
+.dark footer{background:#000;color:#ccc}
+.dark footer a{color:#ccc}
+</style>
+</head>
+
+<body>
+
+<header>
+  Bobby Reels Download
+  <span>Fast & Free Instagram Reels Downloader</span>
+  <button class="toggle" onclick="toggleMode()">Dark</button>
+</header>
+
+<div class="container">
+  <h1>Download Instagram Reels in HD</h1>
+
+  <div class="card">
+    <div class="input-box">
+      <input id="link" placeholder="Paste Instagram Reel Link">
+      <button onclick="getReel()">Download</button>
+    </div>
+
+    <div class="progress" id="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="result" id="result">
+      <a id="download" class="download" href="#" download>⬇ Download Video</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How It Works</h3>
+    <div class="steps">
+      <div>📋 Copy Reel Link</div>
+      <div>📥 Paste Here</div>
+      <div>⚡ Click Download</div>
+      <div>🎬 Save Video</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Why Use Bobby Reels Download?</h3>
+    <div class="features">
+      <div>✔ No Login Required</div>
+      <div>✔ Unlimited Downloads</div>
+      <div>✔ HD Quality</div>
+      <div>✔ Mobile Friendly</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+© 2026 Bobby Reels Download <br>
+<a href="/privacy.html">Privacy</a> |
+<a href="/terms.html">Terms</a> |
+<a href="/disclaimer.html">Disclaimer</a> |
+<a href="/contact.html">Contact</a>
+<br>
+This site is not affiliated with Instagram.
+</footer>
+
+<script>
+/* Dark mode */
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+/* Auto paste */
+window.addEventListener("focus", async ()=>{
+  try{
+    const text = await navigator.clipboard.readText();
+    if(text.includes("instagram.com")){
+      document.getElementById("link").value=text;
+    }
+  }catch(e){}
+});
+
+/* Download logic */
+async function getReel(){
+  const link=document.getElementById("link").value;
+  const msg=document.getElementById("msg");
+  const bar=document.getElementById("bar");
+  const progress=document.getElementById("progress");
+
+  if(!link.includes("instagram.com")){
+    msg.innerText="❌ Invalid Instagram link";
+    return;
+  }
+
+  progress.style.display="block";
+  bar.style.width="30%";
+  msg.innerText="⏳ Processing...";
+
+  const res=await fetch("/api/download",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({url:link})
+  });
+
+  bar.style.width="70%";
+  const data=await res.json();
+
+  if(data.video){
+    document.getElementById("download").href=data.video;
+    document.getElementById("result").style.display="block";
+    bar.style.width="100%";
+    msg.innerText="✅ Ready to download";
+  }else{
+    msg.innerText="❌ Private or blocked reel";
+    progress.style.display="none";
+  }
+}
+</script>
+
+</body>
+</html>
